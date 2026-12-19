@@ -10,6 +10,7 @@ import joventutLogo from "@/assets/joventut_logo.png";
 import artesLogo from "@/assets/artes_logo.png";
 import argentonaLogo from "@/assets/argentona_logo.png";
 import mataroLogo from "@/assets/mataro_logo.png";
+import interterritorialBanner from "@/assets/quadribarrat_interterritorial.jpg";
 
 const CLUB_LOGOS: [string, string][] = [
   ["sant andreu", uesaLogo],
@@ -259,70 +260,82 @@ function Index() {
         {tab === "leaders" ? (
           <Leaders cat={cat} ql={ql} />
         ) : tab === "class" ? (
-          <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
-            <table className="w-full text-sm tabular-nums">
-              <thead className="bg-muted text-xs uppercase text-muted-foreground">
-                <tr>
-                  <th className="px-2 py-2 text-left">#</th>
-                  <th className="px-2 py-2 text-left">Equip</th>
-                  <th className="px-1.5 py-2">J</th>
-                  <th className="px-1.5 py-2">G</th>
-                  <th className="px-1.5 py-2">P</th>
-                  <th className="hidden px-1.5 py-2 sm:table-cell">PF</th>
-                  <th className="hidden px-1.5 py-2 sm:table-cell">PC</th>
-                  <th className="px-2 py-2 text-primary">Pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fr.map((r) => {
-                  const pos = rows.indexOf(r) + 1;
-                  const isFav = fav === r.team.id;
-                  return (
-                    <tr key={r.team.id} className={`border-t text-center hover:bg-muted/50 ${isFav ? "bg-gold/15" : ""}`}>
-                      <td className="px-2 py-2.5 text-left">
-                        <span
-                          className={`inline-flex h-6 w-6 items-center justify-center rounded font-display font-bold ${
-                            pos <= 4 ? "bg-primary text-primary-foreground" : pos >= rows.length ? "bg-destructive/15 text-destructive" : ""
-                          }`}
-                        >
-                          {pos}
-                        </span>
-                      </td>
-                      <td className="px-2 py-2.5 text-left">
-                        <div className="flex items-center gap-2">
-                          <Crest team={r.team} size={40} />
-                          <span className="font-semibold leading-tight">{r.team.name}</span>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleFav(r.team.id);
-                            }}
-                            aria-label={isFav ? "Treure de favorits" : "Marcar com a favorit"}
-                            className={`ml-auto text-lg transition hover:scale-125 ${isFav ? "" : "opacity-30 grayscale"}`}
-                          >
-                            {isFav ? "❤️" : "🤍"}
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-1.5">{r.j}</td>
-                      <td className="px-1.5 font-semibold text-success">{r.g}</td>
-                      <td className="px-1.5 text-destructive">{r.p}</td>
-                      <td className="hidden px-1.5 sm:table-cell">{r.pf}</td>
-                      <td className="hidden px-1.5 sm:table-cell">{r.pc}</td>
-                      <td className="px-2 font-display text-lg font-bold">{r.pts}</td>
-                    </tr>
-                  );
-                })}
-                {!fr.length && (
+          <>
+            {cat.name.toLowerCase().includes("interterritorial") && (
+              <figure className="mx-auto mb-4 w-full max-w-xl overflow-hidden rounded-2xl border bg-card shadow-md">
+                <img
+                  src={interterritorialBanner}
+                  alt="El Mini Masc Quadribarrat entre els 16 millors equips de Catalunya"
+                  className="max-h-[420px] w-full object-cover object-top"
+                />
+              </figure>
+            )}
+
+            <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
+              <table className="w-full text-sm tabular-nums">
+                <thead className="bg-muted text-xs uppercase text-muted-foreground">
                   <tr>
-                    <td colSpan={8} className="py-8 text-center text-muted-foreground">
-                      Cap equip trobat
-                    </td>
+                    <th className="px-2 py-2 text-left">#</th>
+                    <th className="px-2 py-2 text-left">Equip</th>
+                    <th className="px-1.5 py-2">J</th>
+                    <th className="px-1.5 py-2">G</th>
+                    <th className="px-1.5 py-2">P</th>
+                    <th className="hidden px-1.5 py-2 sm:table-cell">PF</th>
+                    <th className="hidden px-1.5 py-2 sm:table-cell">PC</th>
+                    <th className="px-2 py-2 text-primary">Pts</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {fr.map((r) => {
+                    const pos = rows.indexOf(r) + 1;
+                    const isFav = fav === r.team.id;
+                    return (
+                      <tr key={r.team.id} className={`border-t text-center hover:bg-muted/50 ${isFav ? "bg-gold/15" : ""}`}>
+                        <td className="px-2 py-2.5 text-left">
+                          <span
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded font-display font-bold ${
+                              pos <= 4 ? "bg-primary text-primary-foreground" : pos >= rows.length ? "bg-destructive/15 text-destructive" : ""
+                            }`}
+                          >
+                            {pos}
+                          </span>
+                        </td>
+                        <td className="px-2 py-2.5 text-left">
+                          <div className="flex items-center gap-2">
+                            <Crest team={r.team} size={40} />
+                            <span className="font-semibold leading-tight">{r.team.name}</span>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleFav(r.team.id);
+                              }}
+                              aria-label={isFav ? "Treure de favorits" : "Marcar com a favorit"}
+                              className={`ml-auto text-lg transition hover:scale-125 ${isFav ? "" : "opacity-30 grayscale"}`}
+                            >
+                              {isFav ? "❤️" : "🤍"}
+                            </button>
+                          </div>
+                        </td>
+                        <td className="px-1.5">{r.j}</td>
+                        <td className="px-1.5 font-semibold text-success">{r.g}</td>
+                        <td className="px-1.5 text-destructive">{r.p}</td>
+                        <td className="hidden px-1.5 sm:table-cell">{r.pf}</td>
+                        <td className="hidden px-1.5 sm:table-cell">{r.pc}</td>
+                        <td className="px-2 font-display text-lg font-bold">{r.pts}</td>
+                      </tr>
+                    );
+                  })}
+                  {!fr.length && (
+                    <tr>
+                      <td colSpan={8} className="py-8 text-center text-muted-foreground">
+                        Cap equip trobat
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </>
         ) : (
           <>
             <div className="mx-auto mb-4 flex w-fit items-center justify-center gap-3 rounded-xl bg-header px-3 py-2 text-header-foreground shadow-lg">
